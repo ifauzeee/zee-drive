@@ -324,6 +324,13 @@ input, select { font: inherit; }
   color: var(--ink-1);
   transition: background 0.12s;
 }
+/* Browse rows carry a leading checkbox; search and share rows do not. */
+.filerow:has(> .pick) { grid-template-columns: auto 40px minmax(0, 1fr) auto auto; }
+@media (max-width: 1023px) {
+  /* Next to the sidebar the size and date would squeeze the name to nothing. */
+  .filerow:has(> .pick) { grid-template-columns: auto 36px minmax(0, 1fr) auto; }
+  .filerow:has(> .pick) .fmeta { display: none; }
+}
 .filerow:first-child { border-top: 0; }
 a.filerow:hover { background: var(--bg-2); text-decoration: none; }
 .filerow .fname {
@@ -1025,7 +1032,8 @@ a.filecard:hover { border-color: var(--line); background: var(--bg-2); text-deco
 
 /* ---------- layout ---------- */
 .layout { display: flex; flex-direction: row; align-items: stretch; min-height: calc(100dvh - 64px); flex: 1; }
-.layout-main { flex: 1; min-width: 0; padding: 24px 0 40px; }
+/* padding-block only: the side gutters come from .wrap on the same element. */
+.layout-main { flex: 1; min-width: 0; padding-block: 24px 40px; }
 
 /* ---------- folder tree sidebar ---------- */
 .tree-toggle {
